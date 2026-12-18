@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demand Forecast & Stockout Planner</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="shell top"><div class="identity"><span class="logo">◒</span><div><b>Meridian</b><small>RETAIL PLANNING LAB</small></div></div><div class="stamp"><i></i> Synthetic dataset <span>·</span> <time id="date"></time></div></div></header>
+<main class="shell">
+<section class="intro"><div><div class="eyebrow">SUPPLY PLANNING <span>/</span> DECISION WORKSPACE</div><h1>Demand Forecast &amp;<br class="wide"> Stockout Planner</h1><p>Find what might run out, then see which decisions can still make a difference.</p></div><div class="horizon"><b>21</b><span>DAY<br>OUTLOOK</span></div></section>
+<nav class="tabs" aria-label="Workspace"><button id="planTab" aria-pressed="true">Planning desk</button><button id="modelTab" aria-pressed="false">Model validation</button></nav>
+<section id="planning">
+<div id="cards" class="cards"></div>
+<section class="scenario surface"><div><div class="eyebrow">01 / STRESS TEST</div><h2>Scenario controls</h2><p>Changes apply to the visible assortment.<br>Existing inbound ETAs stay fixed.</p></div><div class="scGrid">
+<label>Supplier delay<select id="delay"><option value="0">No delay</option><option value="2">+2 days</option><option value="4">+4 days</option></select></label>
+<label>Promotion lift<select id="promo"><option value="0">No promotion</option><option value="20">+20% · days 3–7</option><option value="40">+40% · days 3–7</option></select></label>
+<label>Safety stock<select id="buffer"><option value="0">0 days</option><option value="2" selected>2 days</option><option value="5">5 days</option></select></label>
+<button id="reset" class="secondary">Reset</button></div></section>
+<div class="desk">
+<section class="surface queue"><div class="sectionHead"><div><div class="eyebrow">02 / PRIORITIZE</div><h2>Reorder queue</h2></div><button id="export" class="secondary">Export CSV ↓</button></div>
+<div class="filters"><label>Store<select id="store"><option value="">All stores</option></select></label><label>Risk<select id="risk"><option value="">All risk levels</option><option>Urgent</option><option>Watch</option><option>Stable</option></select></label></div>
+<p id="count" class="subline" aria-live="polite"></p><div class="tablewrap"><table><thead><tr><th>Item / store</th><th>Risk</th><th>Shortfall</th><th>Order</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="surface detail" aria-label="Selected item decision" id="detail" aria-live="polite"></section>
+</div></section>
+<section id="validation" hidden></section>
+<footer><b>Meridian / Retail Planning Lab</b><span>Fictional stores and suppliers. Recommendations are not purchase orders.</span></footer>
+</main>
+<script src="data.js"></script><script src="app.js"></script>
+</html>
