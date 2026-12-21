@@ -1,8 +1,16 @@
 # Meridian · Demand Forecast & Stockout Planner
 
+<!-- release -->
+**Test a stockout forecast.** Change lead time or promotion lift to find orders that become urgent. Compare the recommended units with the original plan before exporting.
+
+![Meridian · Test a stockout forecast](docs/workspace.jpg)
+
+**Try it locally**  
+Add four days of delay and 20% promotion lift. Filter to changed recommendations. The CSV includes the baseline and order differences for the current selection.
+
 Meridian is an end-to-end retail analytics project that answers three practical questions: **What is likely to run out? Can a new order arrive in time? Which actions change the outcome?** It combines a constrained SQLite data model, a reproducible Python forecast and planning pipeline, and an operator-facing browser dashboard on fully synthetic data. It does not track inventory transactions or place orders; it helps decide what to do before an inventory problem happens.
 
-## Demo
+## Earlier demo
 
 | Planning desk | Stress test | Model validation |
 | --- | --- | --- |
