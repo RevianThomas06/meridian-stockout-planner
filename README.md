@@ -1,30 +1,23 @@
-# Meridian · Demand Forecast & Stockout Planner
+# <picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-on-dark.svg"><img src="docs/logo-on-light.svg" alt="" width="34" height="34" align="absmiddle"></picture> Meridian · Demand Forecast & Stockout Planner
 
 <!-- release -->
 **Test a stockout forecast.** Change lead time or promotion lift to find orders that become urgent. Compare the recommended units with the original plan before exporting.
 
-![Meridian · Test a stockout forecast](docs/workspace.jpg)
+[Read the full case study](docs/case-study.md) · [Planning desk](docs/workspace.jpg) · [Supply delay](docs/supply-delay.jpg) · [Model validation](docs/model-validation.jpg)
+
+[![Planning desk](docs/workspace.jpg)](docs/workspace.jpg)
+
+The baseline ranks 24 store and product combinations. Select an item to see current stock, confirmed receipts and the demand path behind the recommendation.
+
+| Supply delay | Model validation |
+| --- | --- |
+| [![Supply delay](docs/supply-delay.jpg)](docs/supply-delay.jpg) | [![Model validation](docs/model-validation.jpg)](docs/model-validation.jpg) |
+| A four-day supplier delay and 20% promotion lift change the recommended quantities. The filtered queue separates changed orders from the original plan. | The validation view compares forecasts against later observations. It reports absolute error and signed bias so a consistent tendency to underforecast stays visible. |
 
 **Try it locally**  
 Add four days of delay and 20% promotion lift. Filter to changed recommendations. The CSV includes the baseline and order differences for the current selection.
 
 Meridian is an end-to-end retail analytics project that answers three practical questions: **What is likely to run out? Can a new order arrive in time? Which actions change the outcome?** It combines a constrained SQLite data model, a reproducible Python forecast and planning pipeline, and an operator-facing browser dashboard on fully synthetic data. It does not track inventory transactions or place orders; it helps decide what to do before an inventory problem happens.
-
-## Earlier demo
-
-| Planning desk | Stress test | Model validation |
-| --- | --- | --- |
-| [Ranked reorder queue and item explanations](demo/planning-desk.jpg) | [Velachery under delay and promotion](demo/stress-scenario.jpg) | [Holdout results and per-item diagnostics](demo/model-validation.jpg) |
-
-![Working dashboard in the cloud browser](demo/stress-scenario.jpg)
-
-### Walkthrough: an order alone is not enough
-
-1. Open **Planning desk**. The default view uses standard lead times, no upcoming promotion and two days of buffer.
-2. Select **Velachery**, then **Sparkling Water**. It has 37 units on hand and no confirmed inbound. Expected demand causes loss on day 2; a new order cannot land until day 9.
-3. Set **+4 days supplier delay**, **+40% promotion**, and **5 days safety stock**. The recommendation increases from 552 to 924 units, and the new order cannot land until day 13. The operator should evaluate an expedited shipment or a store transfer for the near-term gap. The project does not assume either action is feasible or send it anywhere.
-4. Use **Export CSV** to hand off your filtered scenario. An [actual exported example](demo/scenario-export.csv) is included.
-5. Open **Model validation** to see aggregate and individual SKU/store performance, the percentage bias, and what the backtest excluded.
 
 ## Run locally
 
@@ -112,3 +105,22 @@ This is a planning portfolio demo, not a production procurement system. It assum
 - `tests/test_planner.py`: Unit and pipeline verification.
 - `dist/`: Browser-ready UI, styling and deterministic generated snapshot.
 - `demo/`: Three actual browser screenshots and an actual exported CSV.
+
+<details>
+<summary>Archive · Previous interface and walkthrough</summary>
+
+| Planning desk | Stress test | Model validation |
+| --- | --- | --- |
+| [Ranked reorder queue and item explanations](demo/planning-desk.jpg) | [Velachery under delay and promotion](demo/stress-scenario.jpg) | [Holdout results and per-item diagnostics](demo/model-validation.jpg) |
+
+![Working dashboard in the cloud browser](demo/stress-scenario.jpg)
+
+### Walkthrough: an order alone is not enough
+
+1. Open **Planning desk**. The default view uses standard lead times, no upcoming promotion and two days of buffer.
+2. Select **Velachery**, then **Sparkling Water**. It has 37 units on hand and no confirmed inbound. Expected demand causes loss on day 2; a new order cannot land until day 9.
+3. Set **+4 days supplier delay**, **+40% promotion**, and **5 days safety stock**. The recommendation increases from 552 to 924 units, and the new order cannot land until day 13. The operator should evaluate an expedited shipment or a store transfer for the near-term gap. The project does not assume either action is feasible or send it anywhere.
+4. Use **Export CSV** to hand off your filtered scenario. An [actual exported example](demo/scenario-export.csv) is included.
+5. Open **Model validation** to see aggregate and individual SKU/store performance, the percentage bias, and what the backtest excluded.
+
+</details>
