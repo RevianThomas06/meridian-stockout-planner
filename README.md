@@ -3,7 +3,7 @@
 <!-- release -->
 **Test a stockout forecast.** Change lead time or promotion lift to find orders that become urgent. Compare the recommended units with the original plan before exporting.
 
-[Read the full case study](docs/case-study.md) · [Planning desk](docs/workspace.jpg) · [Supply delay](docs/supply-delay.jpg) · [Model validation](docs/model-validation.jpg)
+[Read the full project overview](docs/project-overview.md) · [Planning desk](docs/workspace.jpg) · [Supply delay](docs/supply-delay.jpg) · [Model validation](docs/model-validation.jpg)
 
 [![Planning desk](docs/workspace.jpg)](docs/workspace.jpg)
 
